@@ -975,10 +975,6 @@ PRODUCT_COPY_FILES += \
 	frameworks/native/data/etc/handheld_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/handheld_core_hardware.xml \
 
 ifneq ($(BOARD_WITHOUT_RADIO),true)
-# Shared Modem Platform
-SHARED_MODEM_PLATFORM_VENDOR := lassen
-include device/google/gs-common/modem/shared_modem_platform/shared_modem_platform.mk
-
 # modem_ml_svc_sit daemon
 PRODUCT_PACKAGES += modem_ml_svc_sit
 
@@ -1057,10 +1053,20 @@ $(call soong_config_set,aoc,target_product,$(TARGET_PRODUCT))
 #
 ## Audio properties
 PRODUCT_PROPERTY_OVERRIDES += \
+	persist.vendor.audio.cca.unsupported=false
+
+PRODUCT_PROPERTY_OVERRIDES += \
 	ro.config.vc_call_vol_steps=7 \
-	ro.config.media_vol_steps=25 \
 	ro.audio.monitorRotation = true \
 	ro.audio.offload_wakelock=false
+
+ifneq (,$(OVERRIDE_MEDIA_VOLUME_STEPS))
+PRODUCT_PROPERTY_OVERRIDES += \
+	ro.config.media_vol_steps=$(OVERRIDE_MEDIA_VOLUME_STEPS)
+else
+PRODUCT_PROPERTY_OVERRIDES += \
+	ro.config.media_vol_steps=25
+endif
 
 # vndservicemanager and vndservice no longer included in API 30+, however needed by vendor code.
 # See b/148807371 for reference
@@ -1225,3 +1231,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # since it can't be overridden from /vendor.
 PRODUCT_PRODUCT_PROPERTIES += \
 	dumpstate.strict_run=false
+
+# Shared Modem Platform
+SHARED_MODEM_PLATFORM_VENDOR := lassen
+include device/google/gs-common/modem/shared_modem_platform/shared_modem_platform.mk
