@@ -408,6 +408,7 @@ on fs
     chown system system /sys/devices/platform/exynos-drm/primary-panel/te2_rate_hz
     chown system system /sys/devices/platform/exynos-drm/primary-panel/te2_option
     chown system system /sys/devices/platform/exynos-drm/primary-panel/power_state
+    chown system system /sys/devices/platform/exynos-drm/primary-panel/frame_rate
     chown system system /sys/module/drm/parameters/vblankoffdelay
     chown system system /sys/module/drm/parameters/debug
     chown system system /sys/class/dqe0/atc/ambient_light
@@ -800,6 +801,9 @@ on property:vendor.all.modules.ready=1
     chown system system /sys/bus/i2c/devices/9-0043/calibration/redc_stored
     chown system system /sys/bus/i2c/devices/9-0043/default/vibe_state
     chown system system /sys/bus/i2c/devices/9-0043/default/num_waves
+    chown system system /sys/bus/i2c/devices/9-0043/default/braking_time_bank
+    chown system system /sys/bus/i2c/devices/9-0043/default/braking_time_index
+    chown system system /sys/bus/i2c/devices/9-0043/default/braking_time_ms
     chown system system /sys/bus/i2c/devices/9-0043/default/f0_offset
     chown system system /sys/bus/i2c/devices/9-0043/default/owt_free_space
     chown system system /sys/bus/i2c/devices/9-0043/default/f0_comp_enable
