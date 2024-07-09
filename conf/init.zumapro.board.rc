@@ -408,6 +408,7 @@ on fs
     chown system system /sys/devices/platform/exynos-drm/primary-panel/te2_rate_hz
     chown system system /sys/devices/platform/exynos-drm/primary-panel/te2_option
     chown system system /sys/devices/platform/exynos-drm/primary-panel/power_state
+    chown system system /sys/devices/platform/exynos-drm/primary-panel/frame_rate
     chown system system /sys/module/drm/parameters/vblankoffdelay
     chown system system /sys/module/drm/parameters/debug
     chown system system /sys/class/dqe0/atc/ambient_light
@@ -506,7 +507,7 @@ on property:sys.boot_completed=1
     # Setup scheduler parameters
     write /proc/vendor_sched/min_granularity_ns 1000000
     write /proc/vendor_sched/latency_ns 8000000
-    write /proc/vendor_sched/max_load_balance_interval 4
+    write /proc/vendor_sched/max_load_balance_interval 1
     write /proc/vendor_sched/enable_hrtick 1
 
     # Setup final cpu.uclamp
