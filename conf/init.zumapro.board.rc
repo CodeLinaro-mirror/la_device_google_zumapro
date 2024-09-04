@@ -14,7 +14,8 @@ on init
 
     # Set teo as cpu idle governor
     write /sys/devices/system/cpu/cpuidle/current_governor teo
-    write /proc/vendor_sched/teo_util_threshold "1024 1024 1024"
+    # Disable util-awareness for mids and bigs
+    write /proc/vendor_sched/teo_util_threshold "2 1024 1024"
 
     # Boot time fs tuning
     write /sys/block/sda/queue/scheduler mq-deadline
@@ -359,12 +360,6 @@ on property:persist.vendor.radio.no_modem_board=1
 
 on fs
     mount_all --early
-    restorecon_recursive /mnt/vendor/efs
-    chown radio system /mnt/vendor/efs
-    restorecon_recursive /mnt/vendor/efs_backup
-    chown radio system /mnt/vendor/efs_backup
-    restorecon_recursive /mnt/vendor/modem_userdata
-    chown radio system /mnt/vendor/modem_userdata
 
     # for battery defender
     mkdir /mnt/vendor/persist/battery 0700 system system
@@ -397,6 +392,7 @@ on fs
     chown system system /sys/class/backlight/panel0-backlight/dimming_on
     chown system system /sys/class/backlight/panel0-backlight/hbm_mode
     chown system system /sys/class/backlight/panel0-backlight/local_hbm_mode
+    chown system system /sys/class/backlight/panel0-backlight/local_hbm_delay_frames
     chown system system /sys/devices/platform/exynos-drm/primary-panel/gamma
     chown system system /sys/devices/platform/exynos-drm/primary-panel/min_vrefresh
     chown system system /sys/devices/platform/exynos-drm/primary-panel/idle_delay_ms
@@ -408,6 +404,8 @@ on fs
     chown system system /sys/devices/platform/exynos-drm/primary-panel/te2_option
     chown system system /sys/devices/platform/exynos-drm/primary-panel/power_state
     chown system system /sys/devices/platform/exynos-drm/primary-panel/frame_rate
+    chown system system /sys/devices/platform/exynos-drm/primary-panel/frame_interval
+    chown system system /sys/devices/platform/exynos-drm/primary-panel/expected_present_time
     chown system system /sys/module/drm/parameters/vblankoffdelay
     chown system system /sys/module/drm/parameters/debug
     chown system system /sys/class/dqe0/atc/ambient_light
