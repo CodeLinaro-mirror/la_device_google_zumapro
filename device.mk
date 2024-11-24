@@ -374,6 +374,14 @@ PRODUCT_VENDOR_PROPERTIES += \
 	ro.hardware.vulkan=mali
 endif
 
+# SurfaceFlinger / RenderEngine
+ifeq ($(TARGET_USES_VULKAN),true)
+# b/293371537 Opt in to RE-Graphite's aconfig-based preview rollout
+PRODUCT_VENDOR_PROPERTIES += debug.renderengine.graphite_preview_optin=true
+else
+$(warning TARGET_USES_VULKAN == false, cannot opt in to RE-Graphite rollout in SurfaceFlinger)
+PRODUCT_VENDOR_PROPERTIES += debug.renderengine.graphite_preview_optin=false
+endif
 # b/295257834 Add HDR shaders to SurfaceFlinger's pre-warming cache
 PRODUCT_VENDOR_PROPERTIES += ro.surface_flinger.prime_shader_cache.ultrahdr=1
 
@@ -806,6 +814,12 @@ PRODUCT_COPY_FILES += \
 	frameworks/native/data/etc/android.hardware.wifi.aware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.aware.xml \
 	frameworks/native/data/etc/android.hardware.wifi.passpoint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.passpoint.xml \
 	frameworks/native/data/etc/android.hardware.wifi.rtt.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.rtt.xml
+
+# Bluetooth channel sounding
+ifneq (,$(RELEASE_RANGING_STACK))
+PRODUCT_COPY_FILES += \
+        frameworks/native/data/etc/android.hardware.bluetooth_le.channel_sounding.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth_le.channel_sounding.xml
+endif
 
 PRODUCT_COPY_FILES += \
 	frameworks/native/data/etc/android.hardware.usb.host.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.host.xml \
