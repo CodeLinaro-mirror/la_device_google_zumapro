@@ -495,7 +495,8 @@
     <!-- List of country codes where oem-enabled satellite services are either allowed or disallowed
          by the device. Each country code is a lowercase 2 character ISO-3166-1 alpha-2. -->
     <string-array name="config_oem_enabled_satellite_country_codes">
-          <item>US</item>
+        <item>US</item>
+        <item>PR</item>
     </string-array>
 
     <!-- The file storing S2-cell-based satellite access restriction of the countries defined by
@@ -534,10 +535,10 @@
     <!-- The intent action to handle oem-enabled satellite demo mode SOS messaging. -->
     <string name="config_satellite_demo_mode_sos_intent_action">com.google.android.apps.stargate.ACTION_ESOS_DEMO</string>
 
-    <!-- User activity timeout: Maximum screen dim duration in milliseconds. -->
-    <integer name="config_maximumScreenDimDuration">20000</integer>
+    <!-- The receiver class of the intent action to start satellite non-emergency mode -->
+    <string name="config_satellite_carrier_roaming_non_emergency_session_class">com.google.android.apps.stargate.sessionmanager.SessionManagerReceiver_Receiver</string>
 
-    <!-- User activity timeout: Maximum screen dim duration as a percentage of screen off timeout.
-    -->
-    <fraction name="config_maximumScreenDimRatio">33%</fraction>
+    <!-- Whether to show the system notification to users whenever there is a change
+    in the satellite availability state at the current location. -->
+    <bool name="config_satellite_should_notify_availability">false</bool>
 </resources>
