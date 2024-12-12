@@ -295,7 +295,7 @@ BOARD_SEPOLICY_DIRS += hardware/google/pixel-sepolicy/logger_app
 endif # ifneq ($(BOARD_WITHOUT_RADIO),true)
 
 # Shared Modem Platform
-include device/google/gs-common/modem/shared_modem_platform/shared_modem_platform.mk
+include device/google/gs-common/modem/modem_svc_sit/shared_modem_platform.mk
 
 # Use for GRIL
 USES_LASSEN_MODEM := true
@@ -1319,7 +1319,8 @@ endif
 
 # Telephony satellite geofence data file
 PRODUCT_COPY_FILES += \
-        device/google/zumapro/telephony/sats2.dat:$(TARGET_COPY_OUT_VENDOR)/etc/telephony/sats2.dat
+        device/google/zumapro/telephony/sats2.dat:$(TARGET_COPY_OUT_VENDOR)/etc/telephony/sats2.dat \
+        device/google/zumapro/telephony/satellite_access_config.json:$(TARGET_COPY_OUT_VENDOR)/etc/telephony/satellite_access_config.json
 
 # Touch service
 include device/google/gs-common/touch/twoshay/aidl_zuma.mk
